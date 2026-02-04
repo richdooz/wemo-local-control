@@ -1,6 +1,19 @@
 # WeMo Local Control Server
 
-A Docker-based Node.js server that provides local network control for WeMo smart devices via a mobile-optimized web interface. Replaces WeMo's unreliable cloud functionality with fast, local control.
+A Docker-based Node.js server that provides local network control for WeMo smart devices via a mobile-optimized web interface.
+
+## WeMo Cloud Shutdown - January 31, 2026
+
+**Belkin is shutting down WeMo cloud services on January 31, 2026.** After this date, the WeMo app, Alexa integration, and Google Home integration will stop working for most WeMo devices (those released between August 2015 and November 2023).
+
+This project keeps your WeMo devices working by controlling them locally over your network—no cloud required.
+
+**Your options after the shutdown:**
+- **This project** - Run your own local control server (what you're looking at)
+- **HomeKit** - If you have Apple devices, add your WeMo devices to HomeKit *before* January 31, 2026
+- **Home Assistant** - Another local control option with WeMo integration
+
+See [Belkin's announcement](https://www.macrumors.com/2025/07/10/belkin-ending-wemo-support/) for details.
 
 ## Features
 
@@ -68,11 +81,11 @@ Access the web UI at `http://<your-server-ip>:3000`
 
 ## Why Local Control?
 
-WeMo's cloud service is notoriously unreliable. This server:
-- Works when Belkin's servers are down
+With Belkin killing WeMo cloud services, local control is now the only way to keep your devices working. This server:
+- **Works after January 31, 2026** when Belkin's cloud shuts down
 - Responds instantly (no round-trip to cloud)
-- Keeps working if Belkin discontinues cloud support
-- Doesn't require internet access
+- Works without internet access
+- Simple web UI accessible from any device on your network
 
 ## Browser Support
 
