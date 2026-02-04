@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  wemo-control:
+    build: .
+    container_name: wemo-control
+    network_mode: host  # Required for UPnP/SSDP multicast discovery
+    volumes:
+      - ./data:/app/data  # Persistent device list
+    environment:
+      - PORT=3000
+      - POLL_INTERVAL=30
+      - DISCOVERY_INTERVAL=60
+      - LOG_LEVEL=info
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

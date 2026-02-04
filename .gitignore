@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Data (persisted device state)
+data/devices.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+.docker/
+
+# Claude runner
+.claude-runner/

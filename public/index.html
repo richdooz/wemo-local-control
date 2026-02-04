@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="WeMo Local Control - Control your WeMo devices locally">
+  <title>WeMo Control</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <!-- Connection status banner (hidden by default) -->
+  <div class="connection-banner hidden" id="connection-banner">
+    <span class="banner__message">Connection lost</span>
+    <span class="banner__countdown" id="reconnect-countdown"></span>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="app__title">WeMo Control</h1>
+      <div class="app__actions">
+        <button type="button" class="btn" id="refresh-btn" aria-label="Refresh devices">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+          </svg>
+          <span class="visually-hidden">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="device-list" id="device-list">
+      <!-- Device cards will be rendered here by app.js -->
+    </main>
+
+    <div class="app__empty-state hidden" id="empty-state">
+      <p>No devices found</p>
+      <p class="text-muted">Click refresh to discover WeMo devices on your network</p>
+    </div>
+  </div>
+
+  <!-- Toast notifications container -->
+  <div class="app__toast-container" id="toast-container" aria-live="polite" aria-atomic="true">
+    <!-- Toasts will be rendered here by app.js -->
+  </div>
+
+  <!-- Device card template -->
+  <template id="device-template">
+    <article class="device-card" data-udn="">
+      <div class="device-card__info">
+        <h2 class="device-card__name"></h2>
+        <div class="device-card__status">
+          <span class="status-indicator"></span>
+          <span class="device-card__status-text"></span>
+          <span class="device-card__response-time"></span>
+        </div>
+      </div>
+      <button type="button" class="toggle-btn toggle--off" aria-label="Toggle device">
+        <span class="toggle__icon" aria-hidden="true"></span>
+      </button>
+    </article>
+  </template>
+
+  <!-- Toast template -->
+  <template id="toast-template">
+    <div class="toast" role="alert">
+      <span class="toast__message"></span>
+      <button type="button" class="toast__dismiss" aria-label="Dismiss">&times;</button>
+    </div>
+  </template>
+
+  <script src="app.js?v=14" defer></script>
+</body>
+</html>

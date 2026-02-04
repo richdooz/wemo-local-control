@@ -1,0 +1,588 @@
+/* WeMo Local Control Server - Mobile-first CSS */
+/* Target: <3KB, dark theme, system fonts */
+
+/* ==========================================================================
+   1. BASE: CSS Custom Properties & Reset
+   ========================================================================== */
+
+:root {
+  /* Colors - Dark Theme */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: #1f2940;
+  --bg-card-active: #283550;
+
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6b7280;
+
+  --accent-on: #f5b041;
+  --accent-on-glow: rgba(245, 176, 65, 0.4);
+  --accent-off: #6b7280;
+  --accent-error: #e74c3c;
+  --accent-success: #27ae60;
+  --accent-info: #3498db;
+  --accent-warning: #f39c12;
+
+  /* Status Colors */
+  --status-online: #27ae60;
+  --status-offline: #e74c3c;
+  --status-connecting: #f39c12;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+
+  /* Borders */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px var(--accent-on-glow);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  /* Account for iPhone Dynamic Island/notch */
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+/* ==========================================================================
+   2. LAYOUT: Container, Header, Device List
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) 0;
+  margin-bottom: var(--space-md);
+}
+
+.app__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.app__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.app__empty-state {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   3. DEVICE CARDS
+   ========================================================================== */
+
+.device-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 72px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.device-card:active {
+  transform: scale(0.98);
+  background: var(--bg-card-active);
+}
+
+.device-card--offline {
+  opacity: 0.7;
+}
+
+.device-card--loading {
+  opacity: 0.6;
+}
+
+.device-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-card__name {
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.device-card__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+
+.device-card__response-time {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   4. TOGGLE BUTTONS
+   ========================================================================== */
+
+.toggle-btn {
+  width: 64px;
+  height: 64px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent-off);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.toggle-btn:focus {
+  outline: 2px solid var(--accent-info);
+  outline-offset: 2px;
+}
+
+/* OFF State */
+.toggle--off {
+  border-color: var(--accent-off);
+  color: var(--accent-off);
+  background: transparent;
+}
+
+.toggle--off .toggle__icon {
+  font-size: 24px;
+  opacity: 0.6;
+}
+
+/* ON State */
+.toggle--on {
+  border-color: var(--accent-on);
+  background: var(--accent-on);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.toggle--on .toggle__icon {
+  font-size: 24px;
+}
+
+/* Loading State */
+.toggle--loading {
+  border-color: var(--accent-off);
+  background: transparent;
+  color: var(--accent-off);
+  animation: pulse 1.5s infinite;
+}
+
+/* Transitioning State */
+.toggle--transitioning {
+  border-color: var(--accent-off);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.toggle--transitioning .toggle__arrow {
+  animation: slide-arrow 0.6s infinite;
+}
+
+.toggle__transition-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 14px;
+}
+
+.toggle__icon--current,
+.toggle__icon--target {
+  font-size: 16px;
+}
+
+.toggle__arrow {
+  font-size: 12px;
+}
+
+/* Error State */
+.toggle--error {
+  border-color: var(--accent-error);
+  background: transparent;
+  color: var(--accent-error);
+  animation: shake 0.4s ease;
+}
+
+/* Disabled State */
+.toggle--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.toggle__label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+/* ==========================================================================
+   5. ANIMATIONS
+   ========================================================================== */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-4px);
+  }
+  40%, 80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes slide-arrow {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animation utility classes */
+.fade-in {
+  animation: fade-in var(--transition-base);
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+/* ==========================================================================
+   6. STATUS INDICATORS
+   ========================================================================== */
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-indicator--online,
+.status--online {
+  background-color: var(--status-online);
+}
+
+.status-indicator--offline,
+.status--offline {
+  background-color: var(--status-offline);
+}
+
+.status-indicator--connecting,
+.status--connecting {
+  background-color: var(--status-connecting);
+  animation: pulse 1.5s infinite;
+}
+
+/* ==========================================================================
+   7. TOASTS
+   ========================================================================== */
+
+.app__toast-container {
+  position: fixed;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-sm);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.toast {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-card);
+  animation: slide-up var(--transition-slow);
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+.toast--success {
+  border-left: 4px solid var(--accent-success);
+}
+
+.toast--error {
+  border-left: 4px solid var(--accent-error);
+}
+
+.toast--info {
+  border-left: 4px solid var(--accent-info);
+}
+
+.toast__message {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.toast__dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: var(--space-xs);
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+/* ==========================================================================
+   8. CONNECTION BANNER
+   ========================================================================== */
+
+.connection-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: white;
+  /* Account for iPhone Dynamic Island/notch - extra padding at top */
+  padding: calc(env(safe-area-inset-top, 20px) + 40px) var(--space-md) var(--space-md);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  z-index: 1001;
+  animation: slide-down var(--transition-slow);
+}
+
+.banner--error {
+  background: var(--accent-error);
+}
+
+.banner--warning {
+  background: var(--accent-warning);
+}
+
+.banner--info {
+  background: #2196F3;
+}
+
+.banner__message {
+  display: inline;
+}
+
+.banner__countdown {
+  margin-left: var(--space-sm);
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   9. BUTTONS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-off);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn--primary {
+  background: var(--accent-info);
+  border-color: var(--accent-info);
+  color: white;
+}
+
+/* ==========================================================================
+   10. UTILITY CLASSES
+   ========================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-error {
+  color: var(--accent-error);
+}
+
+/* ==========================================================================
+   11. RESPONSIVE: Tablet and Desktop
+   ========================================================================== */
+
+@media (min-width: 600px) {
+  .container {
+    padding: var(--space-lg);
+  }
+
+  .device-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .device-card {
+    padding: var(--space-lg);
+  }
+
+  .toggle-btn {
+    width: 72px;
+    height: 72px;
+  }
+
+  .app__toast-container {
+    left: auto;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    max-width: 360px;
+  }
+}
