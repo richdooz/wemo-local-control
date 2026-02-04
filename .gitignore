@@ -23,3 +23,7 @@ Thumbs.db
 
 # Claude runner
 .claude-runner/
+
+# Claude
+.claude/
+data/*.tmp.*
